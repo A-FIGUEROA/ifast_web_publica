@@ -1,0 +1,4 @@
+error_log
+*.log
+*.zip
+ifast_web/
