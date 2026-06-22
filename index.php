@@ -61,7 +61,8 @@ error_reporting(E_ALL);
   <!-- Warehouse Section -->
   <?php include 'includes/warehouse_section.php'; ?>
 
-    <!-- animación -->
+    <!-- POSTULANTES SECCIÓN -->
+<?php  include 'includes/postulantes.php';   ?>
 
 
   <!-- Testimonios Section -->
