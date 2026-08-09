@@ -1,12 +1,13 @@
     <style>
         .modalidades-section {
-            background: linear-gradient(135deg, #0f1e2c 0%, #1a2d3e 100%);
+            background: transparent;
             padding: 80px 20px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             position: relative;
+            z-index: 0;
             overflow: hidden;
         }
 
@@ -18,15 +19,15 @@
             right: 0;
             bottom: 0;
             background: 
-                radial-gradient(circle at 20% 20%, rgba(255, 204, 0, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 204, 0, 0.05) 0%, transparent 50%);
+                radial-gradient(circle at 20% 20%, rgba(255, 195, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 195, 0, 0.05) 0%, transparent 50%);
             pointer-events: none;
         }
 
         .modalidades-title {
             font-size: 3.5rem;
             font-weight: 800;
-            color: #ffcc00;
+            color: #ffc300;
             text-align: center;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
@@ -58,16 +59,14 @@
         }
 
         .modalidad-box {
-            background: rgba(255, 255, 255, 0.95);
+            background: transparent;
+            border: 1px solid rgba(255, 195, 0, 0.3);
             border-radius: 20px;
             padding: 40px;
-            box-shadow: 
-                0 20px 40px rgba(0, 0, 0, 0.3),
-                0 0 0 1px rgba(255, 204, 0, 0.2);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease, box-shadow 0.4s ease;
             position: relative;
             overflow: hidden;
-            backdrop-filter: blur(10px);
+            will-change: transform;
         }
 
         .modalidad-box::before {
@@ -77,7 +76,7 @@
             left: 0;
             right: 0;
             height: 6px;
-            background: linear-gradient(90deg, #ffcc00, #ffd633);
+            background: linear-gradient(90deg, #ffc300, #ffd60a);
             transform: translateX(-100%);
             transition: transform 0.6s ease;
         }
@@ -87,19 +86,16 @@
         }
 
         .modalidad-box:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 
-                0 30px 60px rgba(0, 0, 0, 0.4),
-                0 0 0 2px rgba(255, 204, 0, 0.4);
+            border-color: rgba(255, 195, 0, 0.6);
         }
 
         .modalidad-amarilla {
-            background: linear-gradient(135deg, #ffcc00 0%, #ffd633 100%);
-            color: #0f1e2c;
+            background: transparent;
+            border-color: rgba(255, 214, 10, 0.4);
         }
 
         .modalidad-amarilla::before {
-            background: linear-gradient(90deg, #0f1e2c, #1a2d3e);
+            background: linear-gradient(90deg, #000814, #001d3d);
         }
 
         .modalidad-imagen {
@@ -118,25 +114,25 @@
         .modalidad-texto h3 {
             font-size: 2.2rem;
             font-weight: 700;
-            color: #0f1e2c;
+            color: #ffffff;
             margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         .modalidad-amarilla .modalidad-texto h3 {
-            color: #0f1e2c;
+            color: #ffd60a;
         }
 
         .modalidad-texto p {
             font-size: 1.1rem;
             line-height: 1.7;
-            color: #0f1e2c;
+            color: rgba(255, 255, 255, 0.85);
             margin-bottom: 25px;
         }
 
         .modalidad-amarilla .modalidad-texto p {
-            color: #0f1e2c;
+            color: rgba(255, 255, 255, 0.85);
         }
 
         .video-container {
@@ -153,7 +149,7 @@
         .video-placeholder {
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #0f1e2c 0%, #1a2d3e 100%);
+            background: linear-gradient(135deg, #000814 0%, #001d3d 55%, #003566 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -164,13 +160,13 @@
         }
 
         .video-placeholder:hover {
-            background: linear-gradient(135deg, #1a2d3e 0%, #0f1e2c 100%);
+            background: linear-gradient(135deg, #003566 0%, #001d3d 100%);
         }
 
         .play-button {
             width: 80px;
             height: 80px;
-            background: rgba(255, 204, 0, 0.9);
+            background: rgba(255, 195, 0, 0.9);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -181,7 +177,7 @@
         }
 
         .play-button:hover {
-            background: #ffcc00;
+            background: #ffc300;
             transform: scale(1.1);
         }
 
@@ -189,7 +185,7 @@
             content: '';
             width: 0;
             height: 0;
-            border-left: 25px solid #0f1e2c;
+            border-left: 25px solid #001d3d;
             border-top: 15px solid transparent;
             border-bottom: 15px solid transparent;
             margin-left: 5px;
@@ -215,20 +211,20 @@
             right: -20px;
             width: 80px;
             height: 80px;
-            background: #ffcc00;
+            background: #ffc300;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2rem;
             font-weight: 800;
-            color: #0f1e2c;
+            color: #001d3d;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
 
         .modalidad-amarilla .modalidad-numero {
             background: #ffffff;
-            color: #0f1e2c;
+            color: #001d3d;
         }
 
         @media (max-width: 768px) {

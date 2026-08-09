@@ -1,21 +1,25 @@
 <?php
 // config/database.php
-$host = 'localhost';
+$conn = null;
+date_default_timezone_set('America/Lima');
+
+if (!extension_loaded('mysqli')) {
+    return; // mysqli no disponible en entorno local — $conn queda null
+}
+
+$host     = 'localhost';
 $username = 'iaplokxt_ifast_shipping';
 $password = '_U+;5F@W-kge';
 $database = 'iaplokxt_ifast_db';
 
-// Crear conexión
-$conn = new mysqli($host, $username, $password, $database);
-
-// Verificar conexión
-if ($conn->connect_error) {
-    die("Error de conexión: " . $conn->connect_error);
+try {
+    $conn = new mysqli($host, $username, $password, $database);
+    if ($conn->connect_error) {
+        $conn = null;
+    } else {
+        $conn->set_charset("utf8mb4");
+    }
+} catch (Throwable $e) {
+    $conn = null;
 }
-
-// Configurar charset UTF-8
-$conn->set_charset("utf8mb4");
-
-// Configurar zona horaria
-date_default_timezone_set('America/Lima');
 ?>

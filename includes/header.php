@@ -5,7 +5,7 @@
         top: 0;
         width: 100%;
         z-index: 1000;
-        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f1419 50%, #1a1a2e 75%, #16213e 100%);
+        background: linear-gradient(135deg, #000814 0%, #001d3d 50%, #003566 100%);
         padding: 1rem 2rem;
         display: flex;
         justify-content: space-between;
@@ -27,7 +27,7 @@
 
     .header.scrolled .header-nav-links a,
     .header.scrolled .header-menu-toggle span {
-        color: #ffcc00 !important;
+        color: #ffc300 !important;
     }
 
     .header-logo-container {
@@ -97,7 +97,7 @@
         display: block;
         width: 25px;
         height: 3px;
-        background-color: #ffcc00;
+        background-color: #ffc300;
         margin: 5px 0;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         transform-origin: center;
@@ -145,7 +145,7 @@
         left: 50%;
         width: 0;
         height: 2px;
-        background: linear-gradient(90deg, #ffcc00, #ffd700);
+        background: linear-gradient(90deg, #ffc300, #ffd60a);
         transition: all 0.3s ease;
         transform: translateX(-50%);
         border-radius: 2px;
@@ -156,9 +156,24 @@
     }
 
     .header-nav-links a:hover {
-        color: #ffcc00;
+        color: #ffc300;
         transform: translateY(-2px);
     }
+
+    .nav-tienda-btn {
+        background: #ffc300;
+        color: #000814 !important;
+        padding: .45rem 1.1rem !important;
+        border-radius: 8px;
+        font-weight: 700 !important;
+        transition: background .2s, transform .2s !important;
+    }
+    .nav-tienda-btn:hover {
+        background: #e6b000;
+        color: #000814 !important;
+        transform: translateY(-2px) !important;
+    }
+    .nav-tienda-btn::after { display: none !important; }
 
     /* ================= RESPONSIVE ================= */
     @media (max-width: 992px) {
@@ -176,7 +191,7 @@
             right: -100%;
             width: 300px;
             height: 100vh;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f1419 50%, #1a1a2e 75%, #16213e 100%);
+            background: linear-gradient(135deg, #000814 0%, #001d3d 50%, #003566 100%);
             flex-direction: column;
             justify-content: center;
             align-items: center;
@@ -206,6 +221,7 @@
         .header-nav-links.active li:nth-child(4) { animation-delay: 0.4s; }
         .header-nav-links.active li:nth-child(5) { animation-delay: 0.5s; }
         .header-nav-links.active li:nth-child(6) { animation-delay: 0.6s; }
+        .header-nav-links.active li:nth-child(7) { animation-delay: 0.7s; }
 
         .header-nav-links a {
             font-size: 1.2rem;
@@ -240,6 +256,114 @@
             opacity: 1;
             transform: translateX(0);
         }
+    }
+
+    /* ===================================================
+       FONDO AMBIENTAL "COURIER" — rutas de vuelo + cajas
+       Capa decorativa reutilizable (ver includes/courier_overlay.php)
+       =================================================== */
+    .ifast-route-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .ifast-route-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    .ifast-route-path {
+        fill: none;
+        stroke: rgba(255, 195, 0, 0.65);
+        stroke-width: 0.9;
+        stroke-dasharray: 3.2 2.4;
+        stroke-linecap: round;
+        filter: drop-shadow(0 0 2.5px rgba(255, 195, 0, .65));
+        animation: ifastDashFlow 5s linear infinite;
+    }
+
+    .ifast-route-path--alt {
+        stroke: rgba(255, 255, 255, 0.4);
+        filter: drop-shadow(0 0 2px rgba(255, 255, 255, .4));
+        animation-duration: 7s;
+        animation-direction: reverse;
+    }
+
+    @keyframes ifastDashFlow {
+        to { stroke-dashoffset: -56; }
+    }
+
+    .ifast-hub-dot-svg {
+        fill: #ffc300;
+        opacity: .8;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ifastDotPulse 2.4s ease-out infinite;
+    }
+
+    .ifast-hub-dot-svg:nth-of-type(2) { animation-delay: .6s; }
+    .ifast-hub-dot-svg:nth-of-type(3) { animation-delay: 1.2s; }
+    .ifast-hub-dot-svg:nth-of-type(4) { animation-delay: 1.8s; }
+
+    @keyframes ifastDotPulse {
+        0%   { transform: scale(1);   opacity: .85; }
+        70%  { transform: scale(3.4); opacity: 0; }
+        100% { transform: scale(3.4); opacity: 0; }
+    }
+
+    .ifast-plane-icon text {
+        fill: #ffc300;
+        opacity: 1;
+        filter: drop-shadow(0 0 3px rgba(255, 195, 0, .8));
+    }
+
+    .ifast-plane-icon--alt text {
+        fill: #ffffff;
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, .6));
+    }
+
+    .ifast-box-particle {
+        position: absolute;
+        top: -10%;
+        width: 22px;
+        height: 22px;
+        border: 2px solid rgba(255, 195, 0, .55);
+        border-radius: 4px;
+        opacity: 0;
+        filter: drop-shadow(0 0 3px rgba(255, 195, 0, .35));
+        animation-name: ifastBoxFall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    .ifast-box-particle::after {
+        content: '';
+        position: absolute;
+        left: 0; right: 0; top: 45%;
+        border-top: 2px solid rgba(255, 195, 0, .55);
+    }
+
+    @keyframes ifastBoxFall {
+        0%   { top: -10%; opacity: 0;   transform: rotate(0deg); }
+        12%  { opacity: .5; }
+        88%  { opacity: .5; }
+        100% { top: 110%; opacity: 0;   transform: rotate(35deg); }
+    }
+
+    @media (max-width: 768px) {
+        .ifast-route-overlay { opacity: .75; }
+        .ifast-box-particle:nth-of-type(n+4) { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ifast-route-path,
+        .ifast-box-particle,
+        .ifast-hub-dot-svg { animation: none !important; }
+        .ifast-plane-icon { display: none; }
     }
 </style>
 
@@ -376,12 +500,6 @@
             });
         });
     };
-
-    // ======== FUNCIÓN FAQ (PLACEHOLDER) ========
-    function abrirVentanaFAQ() {
-        console.log('Abriendo ventana FAQ...');
-        // Aquí iría tu lógica para abrir la ventana FAQ
-    }
 
     // ======== INICIALIZACIÓN ========
     document.addEventListener('DOMContentLoaded', () => {

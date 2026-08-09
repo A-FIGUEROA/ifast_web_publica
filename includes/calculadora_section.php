@@ -78,10 +78,8 @@
     <style>
         /* Estilos para la sección de cálculo de envío */
         .calculo-section {
-            background: #ffff;
+            background: transparent;
             padding: 10px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
             margin: 40px 0;
         }
 
@@ -95,26 +93,26 @@
 
         .calculo-formulario {
             flex: 1;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f1419 50%, #1a1a2e 75%, #16213e 100%);
+            background: transparent;
             padding: 40px;
             border-radius: 15px;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 204, 0, 0.2);
+            border: 1px solid rgba(255, 195, 0, 0.2);
         }
 
         .calculo-resultado {
             flex: 1;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f1419 50%, #1a1a2e 75%, #16213e 100%);
+            background: transparent;
             padding: 40px;
             border-radius: 15px;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 204, 0, 0.3);
+            border: 1px solid rgba(255, 195, 0, 0.3);
             position: relative;
             overflow: hidden;
         }
 
         .calculo-title {
-            color: #ffcc00;
+            color: #ffc300;
             font-size: 2.2rem;
             margin-bottom: 30px;
             text-align: center;
@@ -132,7 +130,7 @@
         }
 
         .calculo-label h3 {
-            color: #ffcc00;
+            color: #ffc300;
             font-size: 1.1rem;
             margin: 0;
             font-weight: 600;
@@ -143,21 +141,21 @@
             display: flex;
             align-items: center;
             background: rgba(255, 255, 255, 0.1);
-            border: 2px solid rgb(255, 204, 0);
+            border: 2px solid rgb(255, 195, 0);
             border-radius: 10px;
             padding: 20px;
             transition: all 0.3s ease;
         }
 
         .calculo-input-wrapper:focus-within {
-            border-color: #ffcc00;
-            box-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
+            border-color: #ffc300;
+            box-shadow: 0 0 30px rgba(255, 195, 0, 0.3);
         }
 
         .calculo-input-wrapper input {
             background: transparent;
             border: none;
-            color: #ffcc00;
+            color: #ffc300;
             font-size: 1.1rem;
             padding: 15px 10px;
             flex: 1;
@@ -169,21 +167,21 @@
         }
 
         .calculo-currency-symbol, .calculo-unit-text, .calculo-currency-text {
-            color: #ffcc00;
+            color: #ffc300;
             font-weight: 600;
             font-size: 1.1rem;
         }
 
         .calculo-fixed-cost {
-            background: rgba(255, 204, 0, 0.1);
+            background: rgba(255, 195, 0, 0.1);
             padding: 20px;
             border-radius: 10px;
             margin: 25px 0;
-            border-left: 4px solid #ffcc00;
+            border-left: 4px solid #ffc300;
         }
 
         .calculo-fixed-cost h3 {
-            color: #ffcc00;
+            color: #ffc300;
             margin: 0 0 10px 0;
             font-size: 1.1rem;
         }
@@ -200,7 +198,7 @@
         }
 
         .calculo-services-section h3 {
-            color: #ffcc00;
+            color: #ffc300;
             margin-bottom: 15px;
             font-size: 1.1rem;
         }
@@ -222,7 +220,7 @@
         }
 
         .calculo-checkbox-label:hover {
-            background: rgba(255, 204, 0, 0.1);
+            background: rgba(255, 195, 0, 0.1);
             transform: translateX(5px);
         }
 
@@ -233,7 +231,7 @@
         .calculo-checkmark {
             width: 20px;
             height: 20px;
-            border: 7px solid #ffcc00;
+            border: 7px solid #ffc300;
             border-radius: 4px;
             margin-right: 12px;
             position: relative;
@@ -241,7 +239,7 @@
         }
 
         .calculo-checkbox-label input[type="checkbox"]:checked + .calculo-checkmark {
-            background: #ffcc00;
+            background: #ffc300;
         }
 
         .calculo-checkbox-label input[type="checkbox"]:checked + .calculo-checkmark::after {
@@ -261,13 +259,13 @@
         }
 
         .calculo-service-price {
-            color: #ffcc00;
+            color: #ffc300;
             font-weight: 600;
         }
 
         .calculo-btn-calcular {
             width: 100%;
-            background: linear-gradient(135deg, #ffcc00, #ffa500);
+            background: linear-gradient(135deg, #ffc300, #ffd60a);
             color: #1c2b3a;
             border: none;
             padding: 18px;
@@ -278,12 +276,12 @@
             transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
-            box-shadow: 0 8px 20px rgba(255, 204, 0, 0.3);
+            box-shadow: 0 8px 20px rgba(255, 195, 0, 0.3);
         }
 
         .calculo-btn-calcular:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(255, 204, 0, 0.4);
+            box-shadow: 0 12px 25px rgba(255, 195, 0, 0.4);
         }
 
         .calculo-btn-calcular:active {
@@ -296,7 +294,7 @@
             padding: 30px;
             margin-bottom: 30px;
             min-height: 200px;
-            border: 1px solid rgba(255, 204, 0, 0.2);
+            border: 1px solid rgba(255, 195, 0, 0.2);
         }
 
         .calculo-placeholder-text {
@@ -323,7 +321,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 12px 0;
-            border-bottom: 1px solid rgba(255, 204, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 195, 0, 0.2);
             color: #fff;
         }
 
@@ -331,8 +329,8 @@
             border-bottom: none;
             font-weight: 700;
             font-size: 1.1rem;
-            color: #ffcc00;
-            border-top: 2px solid #ffcc00;
+            color: #ffc300;
+            border-top: 2px solid #ffc300;
             padding-top: 15px;
             margin-top: 10px;
         }
@@ -459,7 +457,7 @@
             }
             
             const pesoInfo = datos.pesoOriginal < 1 ? 
-                `<small style="color: #ffa500;">(Peso mínimo facturable: 1 kg)</small>` : '';
+                `<small style="color: #ffd60a;">(Peso mínimo facturable: 1 kg)</small>` : '';
             
             resultadoDiv.innerHTML = `
                 <div class="calculo-desglose-item">
@@ -492,7 +490,7 @@
         function mostrarError(mensaje) {
             const resultadoDiv = document.getElementById('resultado-envio');
             resultadoDiv.innerHTML = `
-                <div style="text-align: center; color: #ffcc00; padding: 20px;">
+                <div style="text-align: center; color: #ffc300; padding: 20px;">
                     <div style="font-size: 2rem; margin-bottom: 10px;">⚠️</div>
                     <p>${mensaje}</p>
                 </div>

@@ -7,8 +7,7 @@ ini_set('log_errors', 1);
 $errores = [];
 $exito   = false;
 
-// postular.php vive en public_html/, el proyecto en public_html/ifast_web/
-define('IFAST_ROOT', __DIR__ . '/ifast_web');
+define('IFAST_ROOT', __DIR__);
 require_once IFAST_ROOT . '/config/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -75,14 +74,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            $database = new Database();
-            $conn     = $database->getConnection();
-
             // Verificar DNI duplicado
-            $stmt = $conn->prepare("SELECT id FROM postulantes WHERE dni = :dni LIMIT 1");
-            $stmt->bindParam(':dni', $dni);
+            $stmt = $conn->prepare("SELECT id FROM postulantes WHERE dni = ? LIMIT 1");
+            $stmt->bind_param('s', $dni);
             $stmt->execute();
-            if ($stmt->fetch()) {
+            $stmt->store_result();
+            if ($stmt->num_rows > 0) {
                 $errores[] = 'Ya existe una postulación registrada con ese DNI.';
             } else {
                 $destino = $uploads_dir . $cv_archivo;
@@ -91,16 +88,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         INSERT INTO postulantes
                             (correo, dni, nombres, apellidos, celular, cv_archivo, cv_nombre_orig, cv_tipo)
                         VALUES
-                            (:correo, :dni, :nombres, :apellidos, :celular, :cv_archivo, :cv_nombre_orig, :cv_tipo)
+                            (?, ?, ?, ?, ?, ?, ?, ?)
                     ");
-                    $stmt->bindParam(':correo',         $correo);
-                    $stmt->bindParam(':dni',            $dni);
-                    $stmt->bindParam(':nombres',        $nombres);
-                    $stmt->bindParam(':apellidos',      $apellidos);
-                    $stmt->bindParam(':celular',        $celular);
-                    $stmt->bindParam(':cv_archivo',     $cv_archivo);
-                    $stmt->bindParam(':cv_nombre_orig', $cv_nombre_orig);
-                    $stmt->bindParam(':cv_tipo',        $cv_tipo);
+                    $stmt->bind_param(
+                        'ssssssss',
+                        $correo, $dni, $nombres, $apellidos, $celular,
+                        $cv_archivo, $cv_nombre_orig, $cv_tipo
+                    );
                     $stmt->execute();
                     $exito = true;
                 } else {
@@ -109,9 +103,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-    } catch (PDOException $e) {
-        error_log('[postular.php] PDOException: ' . $e->getMessage());
-        $errores[] = 'Error de base de datos. Por favor intenta nuevamente en unos minutos.';
     } catch (Throwable $e) {
         error_log('[postular.php] Error inesperado: ' . $e->getMessage() . ' en ' . $e->getFile() . ':' . $e->getLine());
         $errores[] = 'Ocurrió un error inesperado. Por favor intenta nuevamente.';

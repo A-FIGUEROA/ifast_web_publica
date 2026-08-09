@@ -1,291 +1,201 @@
 <!-- SECTIONS -->
-<section class="carousel-container">
-    <div class="carousel-slide active">
-        <div class="slide-content">
-           
-        </div>
-    </div>
-    
-    <div class="carousel-slide">
-        <div class="slide-content">
+<section class="hero-section">
 
-        </div>
-    </div>
-    
-    <div class="carousel-slide">
-        <div class="slide-content">
+    <div class="hero-inner">
+        <span class="hero-tag">&#10022; Logística internacional</span>
 
+        <div class="hero-typewriter">
+            <h1><span id="heroTypewriterText"></span><span class="hero-tw-cursor">|</span></h1>
         </div>
-    </div>
-    
-    <div class="carousel-slide">
-        <div class="slide-content">
 
-        </div>
-    </div>
-    
-    <div class="carousel-slide">
-        <div class="slide-content">
+        <p class="hero-subtext">
+            Servicios logísticos de fletes y transportes para embarques hacia Perú, con planeamiento y capacidad operativa en cada operación de comercio internacional.
+        </p>
 
+        <div class="hero-cta-row">
+            <a href="#calculo-envio" class="hero-btn-primary">Cotiza tu envío</a>
+            <a href="#nosotros" class="hero-btn-secondary">Conócenos</a>
         </div>
-    </div>
-    
-    <!-- Navegación -->
-    <button class="nav-btn prev-btn">❮</button>
-    <button class="nav-btn next-btn">❯</button>
-    
-    <!-- Indicadores -->
-    <div class="carousel-indicators">
-        <span class="indicator active" data-slide="0"></span>
-        <span class="indicator" data-slide="1"></span>
-        <span class="indicator" data-slide="2"></span>
-        <span class="indicator" data-slide="3"></span>
-        <span class="indicator" data-slide="4"></span>
+
+        <div class="hero-stats">
+            <div class="hero-stat"><strong>+10</strong><span>Años de experiencia</span></div>
+            <div class="hero-stat"><strong>USA &amp; China</strong><span>Origen de envíos</span></div>
+            <div class="hero-stat"><strong>100%</strong><span>Proceso en línea</span></div>
+        </div>
     </div>
 </section>
 
 <!-- STYLE -->
 <style>
-    .carousel-container {
+    .hero-section {
         position: relative;
-        width: 100vw;
-        height: 100vh;
-        overflow: hidden;
-        margin: 0;
-        padding: 0;
-    }
-
-    .carousel-slide {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+        z-index: 0;
+        min-height: 92vh;
+        padding: 130px 30px 60px;
+        background: transparent;
         display: flex;
         align-items: center;
         justify-content: center;
-        opacity: 0;
-        transition: opacity 0.8s ease-in-out;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        overflow: hidden;
     }
 
-    .carousel-slide.active {
-        opacity: 1;
-    }
-
-    .carousel-slide:nth-child(1) {
-        background: url('img/ANUNCIO.png');
-        background-size: cover;
-        background-position: center;
-    }
-
-    .carousel-slide:nth-child(2) {
-        background:  url('img/portada02.jpg');
-        background-size: cover;
-        background-position: center;
-    }
-
-    .carousel-slide:nth-child(3) {
-        background: url('img/portada.png');
-        background-size: cover;
-        background-position: center;
-    }
-
-    .carousel-slide:nth-child(4) {
-        background: url('https://logistica360.pe/wp-content/uploads/2023/11/compras-online.jpg');
-        background-size: cover;
-        background-position: center;
-    }
-
-    .carousel-slide:nth-child(5) {
-        background:  url('https://www.elementlogic.net/content/uploads/sites/8/2024/10/for-4-main-functions-of-warehouse-1200x649-1.jpg');
-        background-size: cover;
-        background-position: center;
-    }
-
-    .slide-content {
+    .hero-inner {
+        max-width: 820px;
+        width: 100%;
         text-align: center;
-        color: white;
-        max-width: 900px;
-        padding: 0 20px;
-        z-index: 2;
+        color: #ffffff;
     }
 
-    .slide-title {
-        font-size: clamp(2.5rem, 6vw, 5rem);
-        font-weight: bold;
-        margin-bottom: 20px;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        background: linear-gradient(45deg, #ffd700, #ffed4a);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        line-height: 1.2;
-        display: none;
-    }
-
-    .slide-subtitle {
-        font-size: clamp(1.2rem, 3vw, 2rem);
-        margin-bottom: 30px;
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-        opacity: 0.9;
-        display: none;
-    }
-
-    .explore-btn {
-        background: rgba(255, 255, 255, 0.2);
-        color: white;
-        border: 2px solid rgba(255, 255, 255, 0.8);
-        padding: 15px 40px;
-        font-size: 1.1rem;
-        font-weight: bold;
-        border-radius: 50px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
+    .hero-tag {
+        display: inline-block;
+        background: rgba(255, 198, 0, 0.1);
+        border: 1px solid #ffd60a;
+        color: #ffffff;
+        font-size: .8rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        padding: 7px 20px;
+        border-radius: 30px;
+        margin-bottom: 30px;
     }
 
-    .explore-btn:hover {
-        background: rgba(255, 255, 255, 0.3);
-        transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    }
-
-    .nav-btn {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(255, 255, 255, 0.2);
-        color: white;
-        border: none;
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        font-size: 1.5rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
-        z-index: 10;
-    }
-
-    .nav-btn:hover {
-        background: rgba(255, 255, 255, 0.3);
-        transform: translateY(-50%) scale(1.1);
-    }
-
-    .prev-btn {
-        left: 30px;
-    }
-
-    .next-btn {
-        right: 30px;
-    }
-
-    .carousel-indicators {
-        position: absolute;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
+    .hero-typewriter {
+        min-height: 170px;
         display: flex;
-        gap: 15px;
-        z-index: 10;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 26px;
     }
 
-    .indicator {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.4);
-        cursor: pointer;
-        transition: all 0.3s ease;
+    .hero-typewriter h1 {
+        font-size: clamp(2rem, 4.6vw, 3.4rem);
+        font-weight: 800;
+        line-height: 1.25;
+        color: #ffffff;
     }
 
-    .indicator.active {
-        background: #ffd700;
-        transform: scale(1.2);
+    #heroTypewriterText {
+        background: linear-gradient(90deg, #ffc300, #ffd60a);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
 
-    .indicator:hover {
-        background: rgba(255, 255, 255, 0.7);
+    .hero-tw-cursor {
+        display: inline-block;
+        margin-left: 3px;
+        color: #ffd60a;
+        animation: heroTwBlink 1s step-end infinite;
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-        .nav-btn {
-            width: 50px;
-            height: 50px;
-            font-size: 1.2rem;
-        }
-        
-        .prev-btn {
-            left: 20px;
-        }
-        
-        .next-btn {
-            right: 20px;
-        }
-        
-        .slide-content {
-            padding: 0 30px;
-        }
-        
-        .explore-btn {
-            padding: 12px 30px;
-            font-size: 1rem;
-        }
+    @keyframes heroTwBlink {
+        0%, 50% { opacity: 1; }
+        50.01%, 100% { opacity: 0; }
+    }
+
+    .hero-subtext {
+        font-size: 1.1rem;
+        color: rgba(255,255,255,.78);
+        max-width: 560px;
+        margin: 0 auto 38px;
+        line-height: 1.6;
+    }
+
+    .hero-cta-row {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 50px;
+    }
+
+    .hero-btn-primary {
+        background: linear-gradient(135deg, #ffc300, #ffd60a);
+        color: #000814;
+        font-weight: 800;
+        padding: 16px 36px;
+        border-radius: 50px;
+        text-decoration: none;
+        box-shadow: 0 10px 28px rgba(255,195,0,.35);
+        transition: transform .3s;
+    }
+    .hero-btn-primary:hover { transform: translateY(-3px); }
+
+    .hero-btn-secondary {
+        background: transparent;
+        color: #ffffff;
+        font-weight: 700;
+        padding: 16px 36px;
+        border-radius: 50px;
+        text-decoration: none;
+        border: 2px solid #ffffff;
+        transition: all .3s;
+    }
+    .hero-btn-secondary:hover { background: rgba(255,255,255,.12); }
+
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        flex-wrap: wrap;
+        border-top: 1px solid rgba(255,255,255,.18);
+        padding-top: 30px;
+    }
+
+    .hero-stat strong {
+        display: block;
+        font-size: 1.7rem;
+        background: linear-gradient(90deg, #ffc300, #ffd60a);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+    }
+    .hero-stat span {
+        font-size: .85rem;
+        color: rgba(255,255,255,.65);
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    @media (max-width: 600px) {
+        .hero-section { padding: 110px 20px 50px; }
+        .hero-stats { gap: 28px; }
     }
 </style>
 
 <!-- SCRIPT -->
 <script>
-    let currentSlide = 0;
-    const slides = document.querySelectorAll('.carousel-slide');
-    const indicators = document.querySelectorAll('.indicator');
-    const totalSlides = slides.length;
+    (function () {
+        const phrases = [
+            'Expertos en logística internacional',
+            'Envíos desde USA y China a Perú',
+            'Servicios logísticos de fletes y transportes'
+        ];
+        const el = document.getElementById('heroTypewriterText');
+        let pIndex = 0, charIndex = 0, deleting = false;
 
-    function showSlide(index) {
-        // Remover clase active de todos los slides e indicadores
-        slides.forEach(slide => slide.classList.remove('active'));
-        indicators.forEach(indicator => indicator.classList.remove('active'));
-        
-        // Añadir clase active al slide e indicador actual
-        slides[index].classList.add('active');
-        indicators[index].classList.add('active');
-    }
-
-    function nextSlide() {
-        currentSlide = (currentSlide + 1) % totalSlides;
-        showSlide(currentSlide);
-    }
-
-    function prevSlide() {
-        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-        showSlide(currentSlide);
-    }
-
-    // Event listeners para los botones de navegación
-    document.querySelector('.next-btn').addEventListener('click', nextSlide);
-    document.querySelector('.prev-btn').addEventListener('click', prevSlide);
-
-    // Event listeners para los indicadores
-    indicators.forEach((indicator, index) => {
-        indicator.addEventListener('click', () => {
-            currentSlide = index;
-            showSlide(currentSlide);
-        });
-    });
-
-    // Auto-play del carrusel
-    setInterval(nextSlide, 5000);
-
-    // Navegación con teclado
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-            prevSlide();
-        } else if (e.key === 'ArrowRight') {
-            nextSlide();
+        function tick() {
+            const current = phrases[pIndex];
+            if (!deleting) {
+                charIndex++;
+                el.textContent = current.slice(0, charIndex);
+                if (charIndex === current.length) {
+                    deleting = true;
+                    setTimeout(tick, 1800);
+                    return;
+                }
+            } else {
+                charIndex--;
+                el.textContent = current.slice(0, charIndex);
+                if (charIndex === 0) {
+                    deleting = false;
+                    pIndex = (pIndex + 1) % phrases.length;
+                }
+            }
+            setTimeout(tick, deleting ? 35 : 65);
         }
-    });
+        tick();
+    })();
 </script>

@@ -1,7 +1,7 @@
 <style>
 .testimonials-section {
     padding: 60px 0;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: transparent;
 }
 
 .testimonials-container {
@@ -17,7 +17,7 @@
 
 .testimonials-header h2 {
     font-size: 2.5rem;
-    color: #2c3e50;
+    color: #ffffff;
     margin-bottom: 15px;
     position: relative;
 }
@@ -30,20 +30,20 @@
     transform: translateX(-50%);
     width: 80px;
     height: 3px;
-    background: linear-gradient(45deg, #ffcc00, #ffa500);
+    background: linear-gradient(45deg, #ffc300, #ffd60a);
     border-radius: 2px;
 }
 
 .testimonials-header p {
     font-size: 1.1rem;
-    color: #7f8c8d;
+    color: rgba(255, 255, 255, .75);
     max-width: 600px;
     margin: 0 auto;
 }
 
 /* Botón flotante que redirige al formulario */
 .testimonios_btn {
-    background: linear-gradient(45deg, #ffcc00, #ffa500);
+    background: linear-gradient(45deg, #ffc300, #ffd60a);
     color: white;
     border: none;
     padding: 12px 30px;
@@ -76,20 +76,20 @@
 }
 
 .testimonial-card {
-    background: white;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 15px;
     padding: 25px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
     transition: all 0.3s ease;
     position: relative;
-    border-left: 4px solid #ffcc00;
+    border-left: 4px solid #ffc300;
     min-width: 320px;
     flex-shrink: 0;
 }
 
 .testimonial-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-color: rgba(255, 195, 0, 0.4);
 }
 
 .testimonial-rating {
@@ -99,19 +99,19 @@
 
 
 .star {
-    color: #ffcc00;
+    color: #ffc300;
     font-size: 1.2rem;
     margin-right: 2px;
 }
 
 .star.empty {
-    color: #ddd;
+    color: rgba(255, 255, 255, 0.25);
 }
 
 .testimonial-comment {
     font-size: 1rem;
     line-height: 1.6;
-    color: #2c3e50;
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 20px;
     font-style: italic;
     position: relative;
@@ -120,7 +120,7 @@
 .testimonial-comment::before {
     content: '"';
     font-size: 3rem;
-    color: #ffcc00;
+    color: #ffc300;
     position: absolute;
     top: -10px;
     left: -15px;
@@ -137,7 +137,7 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ffcc00, #ffa500);
+    background: linear-gradient(135deg, #ffc300, #ffd60a);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -147,13 +147,13 @@
 }
 
 .author-info h4 {
-    color: #2c3e50;
+    color: #ffffff;
     margin-bottom: 3px;
     font-size: 1.1rem;
 }
 
 .author-info span {
-    color: #7f8c8d;
+    color: rgba(255, 255, 255, 0.6);
     font-size: 0.9rem;
 }
 
@@ -167,7 +167,7 @@
 }
 
 .carousel-btn {
-    background: linear-gradient(135deg, #ffcc00, #ffa500);
+    background: linear-gradient(135deg, #ffc300, #ffd60a);
     color: white;
     border: none;
     width: 50px;
@@ -176,7 +176,7 @@
     font-size: 1.5rem;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px #ffcc00;
+    box-shadow: 0 4px 15px #ffc300;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -184,7 +184,7 @@
 
 .carousel-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px #ffcc00;
+    box-shadow: 0 6px 20px #ffc300;
 }
 
 .carousel-btn:disabled {
@@ -208,14 +208,14 @@
 }
 
 .carousel-indicator.active {
-    background: #ffcc00;
+    background: #ffc300;
     transform: scale(1.2);
 }
 
 .empty-testimonials {
     text-align: center;
     padding: 60px 20px;
-    color: #7f8c8d;
+    color: rgba(255, 255, 255, .75);
 }
 
 .empty-testimonials h3 {
@@ -250,50 +250,48 @@
         <div class="testimonials-carousel" id="testimonialsCarousel">
             <div class="testimonials-track" id="testimonialsTrack">
                 <?php
-                // Conexión a la base de datos
                 require_once './config/database.php';
-                
-                // Consultar testimonios aprobados
-                $sql = "SELECT first_name, last_name, comment, rating, created_at FROM comments WHERE is_approved = 1 ORDER BY created_at DESC";
-                $result = $conn->query($sql);
-                
-                if ($result && $result->num_rows > 0) {
-                    while ($row = $result->fetch_assoc()) {
-                        $firstName = htmlspecialchars($row['first_name']);
-                        $lastName = htmlspecialchars($row['last_name']);
-                        $comment = htmlspecialchars($row['comment']);
-                        $rating = (int)$row['rating'];
-                        $date = date('d/m/Y', strtotime($row['created_at']));
-                        $initials = strtoupper(substr($firstName, 0, 1) . substr($lastName, 0, 1));
-                        
-                        echo '<div class="testimonial-card">';
-                        echo '<div class="testimonial-rating">';
-                        for ($i = 1; $i <= 5; $i++) {
-                            if ($i <= $rating) {
-                                echo '<span class="star">★</span>';
-                            } else {
-                                echo '<span class="star empty">★</span>';
+
+                if ($conn) {
+                    $sql = "SELECT first_name, last_name, comment, rating, created_at FROM comments WHERE is_approved = 1 ORDER BY created_at DESC";
+                    $result = $conn->query($sql);
+
+                    if ($result && $result->num_rows > 0) {
+                        while ($row = $result->fetch_assoc()) {
+                            $firstName = htmlspecialchars($row['first_name']);
+                            $lastName  = htmlspecialchars($row['last_name']);
+                            $comment   = htmlspecialchars($row['comment']);
+                            $rating    = (int)$row['rating'];
+                            $date      = date('d/m/Y', strtotime($row['created_at']));
+                            $initials  = strtoupper(substr($firstName, 0, 1) . substr($lastName, 0, 1));
+
+                            echo '<div class="testimonial-card">';
+                            echo '<div class="testimonial-rating">';
+                            for ($i = 1; $i <= 5; $i++) {
+                                echo '<span class="star' . ($i > $rating ? ' empty' : '') . '">★</span>';
                             }
+                            echo '</div>';
+                            echo '<div class="testimonial-comment">' . $comment . '</div>';
+                            echo '<div class="testimonial-author">';
+                            echo '<div class="author-avatar">' . $initials . '</div>';
+                            echo '<div class="author-info">';
+                            echo '<h4>' . $firstName . ' ' . $lastName . '</h4>';
+                            echo '<span>' . $date . '</span>';
+                            echo '</div></div></div>';
                         }
-                        echo '</div>';
-                        echo '<div class="testimonial-comment">' . $comment . '</div>';
-                        echo '<div class="testimonial-author">';
-                        echo '<div class="author-avatar">' . $initials . '</div>';
-                        echo '<div class="author-info">';
-                        echo '<h4>' . $firstName . ' ' . $lastName . '</h4>';
-                        echo '<span>' . $date . '</span>';
-                        echo '</div>';
-                        echo '</div>';
+                    } else {
+                        echo '<div class="empty-testimonials">';
+                        echo '<h3>¡Sé el primero en dejar un testimonio!</h3>';
+                        echo '<p>Ayuda a otros clientes compartiendo tu experiencia</p>';
                         echo '</div>';
                     }
+                    $conn->close();
                 } else {
                     echo '<div class="empty-testimonials">';
                     echo '<h3>¡Sé el primero en dejar un testimonio!</h3>';
                     echo '<p>Ayuda a otros clientes compartiendo tu experiencia</p>';
                     echo '</div>';
                 }
-                
-                $conn->close();
                 ?>
             </div>
         </div>

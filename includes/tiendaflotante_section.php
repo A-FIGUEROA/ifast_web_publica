@@ -8,7 +8,7 @@
             top: 20px;
             right: 20px;
             background: linear-gradient(45deg, rgb(15, 30, 44), rgb(25, 50, 75));
-            color: #FFD700;
+            color: #FFD60A;
             border: none;
             padding: 15px 25px;
             font-size: 16px;
@@ -24,7 +24,7 @@
 
         .btn-abrir-tiendas:hover {
             background: linear-gradient(45deg, rgb(25, 50, 75), rgb(15, 30, 44));
-            box-shadow: 0 12px 30px rgba(255, 215, 0, 0.4);
+            box-shadow: 0 12px 30px rgba(255, 214, 10, 0.4);
             transform: translateY(-2px);
         }
 
@@ -72,7 +72,7 @@
             position: absolute;
             top: 15px;
             right: 20px;
-            background:#FFD700;
+            background:#FFD60A;
             color: white;
             border: none;
             width: 40px;
@@ -110,7 +110,7 @@
         }
 
         .contenido-scroll::-webkit-scrollbar-thumb {
-            background: linear-gradient(45deg, rgb(15, 30, 44), #FFD700);
+            background: linear-gradient(45deg, rgb(15, 30, 44), #FFD60A);
             border-radius: 10px;
         }
 
@@ -119,7 +119,7 @@
            ================================= */
         .btn-ver-mas {
             background: linear-gradient(45deg, rgb(15, 30, 44), rgb(25, 50, 75));
-            color: #FFD700;
+            color: #FFD60A;
             border: none;
             padding: 15px 30px;
             font-size: 18px;
@@ -140,7 +140,7 @@
 
         .btn-ver-mas:hover {
             background: linear-gradient(45deg, rgb(25, 50, 75), rgb(15, 30, 44));
-            box-shadow: 0 12px 30px rgba(255, 215, 0, 0.4);
+            box-shadow: 0 12px 30px rgba(255, 214, 10, 0.4);
             transform: translateY(-2px);
         }
 
@@ -153,7 +153,7 @@
             margin-bottom: 20px;
             font-size: 18px;
             font-weight: bold;
-            border: 3px dashed #FFD700;
+            border: 3px dashed #FFD60A;
             position: relative;
             overflow: hidden;
         }
@@ -238,7 +238,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(45deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.1));
+            background: linear-gradient(45deg, rgba(255, 214, 10, 0.1), rgba(255, 214, 10, 0.1));
             opacity: 0;
             transition: opacity 0.3s ease;
         }
@@ -271,7 +271,7 @@
         }
 
         .tiendas-expandible::-webkit-scrollbar-thumb {
-            background: linear-gradient(45deg, rgb(15, 30, 44), #FFD700);
+            background: linear-gradient(45deg, rgb(15, 30, 44), #FFD60A);
             border-radius: 10px;
         }
 
@@ -331,15 +331,15 @@
         }
 
         /* Categorías específicas */
-        .calzado { border-left: 5px solid #FFD700; }
-        .deporte { border-left: 5px solid #FFD700; }
-        .hogar { border-left: 5px solid #FFD700; }
-        .electronica { border-left: 5px solid #FFD700; }
-        .disfraces { border-left: 5px solid #FFD700; }
-        .oficina { border-left: 5px solid #FFD700; }
-        .ropa { border-left: 5px solid #FFD700; }
-        .repuestos { border-left: 5px solid #FFD700; }
-        .juguetes { border-left: 5px solid #FFD700; }
+        .calzado { border-left: 5px solid #FFD60A; }
+        .deporte { border-left: 5px solid #FFD60A; }
+        .hogar { border-left: 5px solid #FFD60A; }
+        .electronica { border-left: 5px solid #FFD60A; }
+        .disfraces { border-left: 5px solid #FFD60A; }
+        .oficina { border-left: 5px solid #FFD60A; }
+        .ropa { border-left: 5px solid #FFD60A; }
+        .repuestos { border-left: 5px solid #FFD60A; }
+        .juguetes { border-left: 5px solid #FFD60A; }
 
         /* Responsive */
         @media (max-width: 768px) {

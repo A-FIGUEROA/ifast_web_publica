@@ -2,7 +2,7 @@
     <style>
         .tienda-section {
             padding: 60px 20px;
-            background: white;
+            background: transparent;
             position: relative;
             overflow: hidden;
         }
@@ -14,7 +14,7 @@
             left: 0;
             right: 0;
             height: 100%;
-            background: linear-gradient(135deg, rgba(255, 193, 7, 0.08) 0%, rgba(255, 235, 59, 0.05) 50%, rgba(255, 152, 0, 0.08) 100%);
+            background: linear-gradient(135deg, rgba(255, 195, 0, 0.08) 0%, rgba(255, 214, 10, 0.05) 50%, rgba(255, 195, 0, 0.08) 100%);
             z-index: 1;
         }
 
@@ -23,7 +23,7 @@
             font-weight: 700;
             text-align: center;
             margin-bottom: 50px;
-            color: #0f1e2c;
+            color: #ffffff;
             position: relative;
             z-index: 2;
         }
@@ -36,7 +36,7 @@
             transform: translateX(-50%);
             width: 80px;
             height: 4px;
-            background: linear-gradient(90deg, #ff9800, #ffc107);
+            background: linear-gradient(90deg, #ffc300, #ffd60a);
             border-radius: 2px;
         }
 
@@ -99,8 +99,8 @@
         .tienda-categoria-item:hover::before {
             background: linear-gradient(
                 135deg,
-                rgba(255, 152, 0, 0.4) 0%,
-                rgba(255, 193, 7, 0.3) 50%,
+                rgba(255, 195, 0, 0.4) 0%,
+                rgba(255, 214, 10, 0.3) 50%,
                 rgba(0, 0, 0, 0.5) 100%
             );
         }
@@ -129,7 +129,7 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: linear-gradient(135deg, #ff9800, #ffc107);
+            background: linear-gradient(135deg, #ffc300, #ffd60a);
             color: white;
             border: none;
             width: 50px;
@@ -139,13 +139,13 @@
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+            box-shadow: 0 4px 15px rgba(255, 195, 0, 0.3);
             z-index: 4;
         }
 
         .tienda-categoria-btn:hover {
             transform: translateY(-50%) scale(1.1);
-            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+            box-shadow: 0 6px 20px rgba(255, 195, 0, 0.5);
         }
 
         .tienda-categoria-btn.left {
@@ -165,7 +165,7 @@
 
         .tienda-categoria-lista-dinamica h3 {
             font-size: 1.8rem;
-            color: #374151;
+            color: #ffffff;
             margin-bottom: 20px;
             font-weight: 600;
         }
@@ -189,12 +189,12 @@
 
         .tienda-categoria-lista-dinamica li:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.2);
-            border-color: #ff9800;
+            box-shadow: 0 8px 25px rgba(255, 195, 0, 0.2);
+            border-color: #ffc300;
         }
 
         .tienda-categoria-btn-ver-mas {
-            background: linear-gradient(135deg, #ff9800, #ffc107);
+            background: linear-gradient(135deg, #ffc300, #ffd60a);
             color: white;
             border: none;
             padding: 15px 40px;
@@ -203,7 +203,7 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+            box-shadow: 0 6px 20px rgba(255, 195, 0, 0.3);
             margin-top: 40px;
             position: relative;
             z-index: 2;
@@ -211,7 +211,7 @@
 
         .tienda-categoria-btn-ver-mas:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(255, 152, 0, 0.4);
+            box-shadow: 0 10px 30px rgba(255, 195, 0, 0.4);
         }
 
         .tienda-categoria-btn-ver-mas:active {

@@ -29,7 +29,7 @@
 }
 
 .modal-header {
-    background: linear-gradient(135deg, #ffcc00, #ffa500);
+    background: linear-gradient(135deg, #ffc300, #ffd60a);
     color: white;
     padding: 20px;
     border-radius: 15px 15px 0 0;
@@ -88,7 +88,7 @@
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: #ffcc00;
+    border-color: #ffc300;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
 }
 
@@ -112,12 +112,12 @@
 
 .rating-star:hover,
 .rating-star.active {
-    color: #ffcc00;
+    color: #ffc300;
     transform: scale(1.1);
 }
 
 .submit-btn {
-    background: linear-gradient(135deg, #ffcc00, #ffa500);
+    background: linear-gradient(135deg, #ffc300, #ffd60a);
     color: white;
     border: none;
     padding: 12px 30px;
@@ -131,7 +131,7 @@
 
 .submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px #ffcc00;
+    box-shadow: 0 5px 15px #ffc300;
     color: #1c2b3a;
 }
 

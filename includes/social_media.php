@@ -10,7 +10,7 @@
 <style>
   /* ── Redes sociales (esquina inferior derecha) ── */
   .social-container {
-    position: fixed; right: 20px; bottom: 20px;
+    position: fixed; right: 20px; bottom: 90px;
     display: flex; flex-direction: column; gap: 10px; z-index: 1000;
   }
   .red-social-fb, .red-social-ig, .red-social-tt {

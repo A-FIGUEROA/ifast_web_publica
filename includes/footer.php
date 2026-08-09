@@ -2,18 +2,19 @@
   /* ====== Definición de variables por si no están cargadas globalmente ====== */
   :root {
     --primary-color: #0d1b2a;
-    --secondary-color: #ffcc00;
+    --secondary-color: #ffc300;
     --light-color: #ffffff;
     --transition: all 0.3s ease;
   }
 
   /* ================= FOOTER ================= */
   .footer-section {
-    background-color: var(--primary-color);
+    background: transparent;
     color: var(--light-color);
     padding: 80px 30px 30px;
     font-size: 1em;
     position: relative;
+    z-index: 0;
     overflow: hidden;
   }
 
@@ -24,7 +25,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: radial-gradient(circle at 20% 80%, rgba(255,204,0,0.1) 0%, transparent 30%);
+    background-image: radial-gradient(circle at 20% 80%, rgba(255,195,0,0.1) 0%, transparent 30%);
     z-index: 0;
   }
 
@@ -129,7 +130,7 @@
   <div class="footer-container">
     <!-- Columna 1 -->
     <div class="footer-col">
-      <img src="/img/logotipo.png" alt="Logo IFAST" class="footer-logo" />
+      <img src="<?= APP_BASE ?>/img/logotipo.png" alt="Logo IFAST" class="footer-logo" />
       <p>
         Somos una agencia de carga que brinda todos los servicios logísticos de fletes y transportes para embarques hacia Perú.
       </p>

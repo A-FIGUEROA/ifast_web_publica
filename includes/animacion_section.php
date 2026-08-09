@@ -11,7 +11,7 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            border: 3px solid #ffcc00;
+            border: 3px solid #ffc300;
         }
 
         /* Nubes decorativas */
@@ -104,7 +104,7 @@
         .person-pilot {
             position: absolute;
             font-size: clamp(15px, 3.3vw, 30px);
-            color: #ffcc00;
+            color: #ffc300;
             top: 46%;
             left: 26.7%;
             opacity: 0;
@@ -151,7 +151,7 @@
         .person-worker {
             position: absolute;
             font-size: clamp(15px, 3.3vw, 30px);
-            color: #ffcc00;
+            color: #ffc300;
             top: 46%;
             left: 50%;
             opacity: 0;
@@ -170,7 +170,7 @@
         .truck {
             position: absolute;
             font-size: clamp(20px, 4.4vw, 40px);
-            color: #ffcc00;
+            color: #ffc300;
             top: 40%;
             left: 55.6%;
             animation: truck-journey 15s infinite ease-in-out;
@@ -276,7 +276,7 @@
 
         .progress-fill {
             height: 100%;
-            background: #ffcc00;
+            background: #ffc300;
             border-radius: 3px;
             animation: progress 15s infinite ease-in-out;
         }
@@ -295,7 +295,7 @@
             position: absolute;
             width: 4px;
             height: 4px;
-            background: #ffcc00;
+            background: #ffc300;
             border-radius: 50%;
             animation: particle-float 3s infinite ease-in-out;
         }

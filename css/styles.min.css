@@ -1,7 +1,7 @@
 /* ================= VARIABLES Y RESET ================= */
 :root {
-  --primary-color: #0f1e2c;
-  --secondary-color: #ffcc00;
+  --primary-color: #001d3d;
+  --secondary-color: #ffc300;
   --dark-color: #000;
   --light-color: #fff;
   --text-color: #333;
@@ -20,7 +20,7 @@
 
 html {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: var(--primary-color);
+  background: linear-gradient(180deg, #000814 0%, #001d3d 50%, #003566 100%);
   min-height: 100vh;
 }
 
@@ -53,10 +53,10 @@ body {
 
 /* ================= TARIFAS ================= */
 .tarifas-section {
-  background-color: var(--light-color);
+  background-color: transparent;
   padding: 80px 20px;
   text-align: center;
-  color: var(--primary-color);
+  color: var(--light-color);
 }
 
 .tarifas-section p {
@@ -78,7 +78,7 @@ body {
   padding: 30px;
   border-radius: 8px;
   min-width: 220px;
-  background-color: var(--light-color);
+  background-color: transparent;
   text-align: center;
   transition: var(--transition);
 }
@@ -90,19 +90,19 @@ body {
 .tarifa-box h3 {
   font-size: 2em;
   margin: 0;
-  color: var(--primary-color);
+  color: var(--secondary-color);
 }
 
 .tarifa-box span {
   font-size: 0.5em;
   font-weight: normal;
-  color: #555;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .tarifa-box p {
   margin-top: 10px;
   font-size: 1.1em;
-  color: var(--text-color);
+  color: var(--light-color);
 }
 
 .tarifa-simbolo {
@@ -186,7 +186,7 @@ body {
 
 /* ================= FOOTER ================= */
 .footer-section {
-  background-color: var(--primary-color);
+  background-color: transparent;
   color: var(--light-color);
   padding: 80px 30px 30px;
   font-size: 1em;
@@ -201,7 +201,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: radial-gradient(circle at 20% 80%, rgba(255,204,0,0.1) 0%, transparent 30%);
+  background-image: radial-gradient(circle at 20% 80%, rgba(255,195,0,0.1) 0%, transparent 30%);
   z-index: 0;
 }
 

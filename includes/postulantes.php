@@ -3,7 +3,7 @@
      ===================================================== -->
 <style>
   .ifast-jobs-section {
-    background: linear-gradient(135deg, #00296B 0%, #00509D 60%, #0077cc 100%);
+    background: transparent;
     padding: 80px 20px;
     text-align: center;
     position: relative;
@@ -82,7 +82,7 @@
     display: inline-block;
     background: rgba(253, 197, 0, 0.2);
     border: 1px solid rgba(253, 197, 0, 0.5);
-    color: #FDC500;
+    color: #FFC300;
     font-size: .8rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -103,7 +103,7 @@
   }
 
   .ifast-jobs-title span {
-    color: #FDC500;
+    color: #FFC300;
     position: relative;
   }
 
@@ -112,7 +112,7 @@
     position: absolute;
     bottom: -3px; left: 0; right: 0;
     height: 3px;
-    background: #FDC500;
+    background: #FFC300;
     border-radius: 2px;
     animation: lineGrow 0.8s ease 0.9s both;
     transform-origin: left;
@@ -165,8 +165,8 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: #FDC500;
-    color: #00296B;
+    background: #FFC300;
+    color: #000814;
     text-decoration: none;
     font-size: 1.05rem;
     font-weight: 800;
@@ -258,7 +258,7 @@
     border-radius: 50%;
     border: 2.5px solid rgba(253,197,0,.6);
     background: rgba(253,197,0,.15);
-    color: #FDC500;
+    color: #FFC300;
     font-size: .7rem;
     font-weight: 700;
     display: flex;

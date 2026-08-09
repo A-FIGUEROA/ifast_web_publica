@@ -4,8 +4,9 @@
             padding: 50px 20px;
             max-width: 100%;
             margin: 0 auto;
-            background: #0a0a0a;
+            background: transparent;
             position: relative;
+            z-index: 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -20,8 +21,8 @@
             right: 0;
             bottom: 0;
             background: 
-                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+                radial-gradient(circle at 20% 30%, rgba(255, 195, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 214, 10, 0.1) 0%, transparent 50%);
             pointer-events: none;
         }
 
@@ -39,7 +40,7 @@
 
         /* Caja individual */
         .mision-vision-box {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            background: transparent;
             border-radius: 20px;
             padding: 70px 30px;
             text-align: justify;
@@ -62,7 +63,7 @@
             height: 200%;
             background: conic-gradient(
                 transparent, 
-                rgba(59, 130, 246, 0.1), 
+                rgba(255, 195, 0, 0.1), 
                 transparent
             );
             transition: transform 0.6s ease;
@@ -77,16 +78,16 @@
             transform: translateY(-15px) scale(1.02);
             box-shadow: 
                 0 25px 50px rgba(0, 0, 0, 0.5),
-                0 0 50px rgba(59, 130, 246, 0.2);
-            border-color: #3b82f6;
+                0 0 50px rgba(255, 195, 0, 0.2);
+            border-color: #ffc300;
             min-height: 320px;
         }
 
         .mision-vision-box:nth-child(2):hover {
             box-shadow: 
                 0 25px 50px rgba(0, 0, 0, 0.5),
-                0 0 50px rgba(168, 85, 247, 0.2);
-            border-color: #a855f7;
+                0 0 50px rgba(255, 214, 10, 0.2);
+            border-color: #ffd60a;
         }
 
         /* Contenedor del ícono */
@@ -101,7 +102,7 @@
         .icono-central {
             width: 100px;
             height: 100px;
-            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            background: transparent;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -109,12 +110,12 @@
             position: relative;
             z-index: 3;
             transition: all 0.4s ease;
-            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            box-shadow: none;
         }
 
         .mision-vision-box:nth-child(2) .icono-central {
-            background: linear-gradient(135deg, #a855f7, #7c3aed);
-            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+            background: transparent;
+            box-shadow: none;
         }
 
         .icono-central img {
@@ -126,11 +127,11 @@
 
         .mision-vision-box:hover .icono-central {
             transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+            box-shadow: none;
         }
 
         .mision-vision-box:nth-child(2):hover .icono-central {
-            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.5);
+            box-shadow: none;
         }
 
         .mision-vision-box:hover .icono-central img {
@@ -146,14 +147,14 @@
             height: 120px;
             border: 2px solid transparent;
             border-radius: 50%;
-            background: linear-gradient(45deg, #3b82f6, transparent, #1e40af, transparent);
+            background: linear-gradient(45deg, #ffc300, transparent, #ffd60a, transparent);
             background-size: 400% 400%;
             animation: gradientRotate 4s ease infinite;
             z-index: 1;
         }
 
         .mision-vision-box:nth-child(2) .icono-acento {
-            background: linear-gradient(45deg, #a855f7, transparent, #7c3aed, transparent);
+            background: linear-gradient(45deg, #ffd60a, transparent, #ffc300, transparent);
             background-size: 400% 400%;
         }
 
@@ -164,7 +165,7 @@
             left: 4px;
             right: 4px;
             bottom: 4px;
-            background: #1a1a1a;
+            background: #001d3d;
             border-radius: 50%;
             z-index: -1;
         }
@@ -188,12 +189,12 @@
         }
 
         .mision-vision-box:hover h3 {
-            color: #3b82f6;
+            color: #ffc300;
             transform: translateY(-5px);
         }
 
         .mision-vision-box:nth-child(2):hover h3 {
-            color: #a855f7;
+            color: #ffd60a;
         }
 
         /* Párrafo con efecto de despliegue solo al hover */
@@ -232,24 +233,24 @@
             right: 20px;
             width: 6px;
             height: 6px;
-            background: #3b82f6;
+            background: #ffc300;
             border-radius: 50%;
             opacity: 0;
             transition: all 0.3s ease;
             box-shadow: 
-                10px 10px 0 #3b82f6,
-                -10px -10px 0 #3b82f6,
-                10px -10px 0 #3b82f6,
-                -10px 10px 0 #3b82f6;
+                10px 10px 0 #ffc300,
+                -10px -10px 0 #ffc300,
+                10px -10px 0 #ffc300,
+                -10px 10px 0 #ffc300;
         }
 
         .mision-vision-box:nth-child(2)::after {
-            background: #a855f7;
+            background: #ffd60a;
             box-shadow: 
-                10px 10px 0 #a855f7,
-                -10px -10px 0 #a855f7,
-                10px -10px 0 #a855f7,
-                -10px 10px 0 #a855f7;
+                10px 10px 0 #ffd60a,
+                -10px -10px 0 #ffd60a,
+                10px -10px 0 #ffd60a,
+                -10px 10px 0 #ffd60a;
         }
 
         .mision-vision-box:hover::after {

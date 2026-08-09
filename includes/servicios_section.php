@@ -1,93 +1,33 @@
 
     <style>
+        /* ============================================
+           NUESTROS SERVICIOS — Cards 3D Flip
+           ============================================ */
 
-        /* Estilos base para las cards */
-        .card {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f1419 50%, #1a1a2e 75%, #16213e 100%);
-            border-radius: 12px;
-            padding: 20px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: 1px solid #333;
-            overflow: hidden;
-            position: relative;
+        /* Override de .section para esta sección */
+        .section {
             width: 100%;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            border-color: #ffcc00;
-        }
-
-        .card-header {
+            min-height: 20vh;
+            padding: 40px 0;
+            background: transparent;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .card-header img {
-            width: 238px;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 8px;
-            flex-shrink: 0;
-        }
-
-        .card-header h3 {
-            color: #ffcc00;
-            font-size: 1.1rem;
-            margin: 0;
-            line-height: 1.3;
-        }
-
-        /* Estilos para el contenido expandible */
-        .card-content {
-            max-height: 0;
+            justify-content: center;
+            position: relative;
             overflow: hidden;
-            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
-            padding: 0;
         }
 
-        .card:hover .card-content {
-            max-height: 350px;
-            padding: 15px 0 0 0;
+        .section h2 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .card-content p {
-            color: #ccc;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin: 0;
-            opacity: 0;
-            transition: opacity 0.3s ease 0.1s;
-            text-align: justify;
-        }
-
-        .card:hover .card-content p {
-            opacity: 1;
-        }
-
-        /* Indicador visual de que es expandible */
-        .card::after {
-            content: "▼";
-            position: absolute;
-            right: 20px;
-            top: 20px;
-            color: #666;
-            font-size: 0.8rem;
-            transition: transform 0.3s ease, color 0.3s ease;
-        }
-
-        .card:hover::after {
-            transform: rotate(180deg);
-            color: #ffcc00;
-        }
-
-        /* Estilos para el contenedor de cards */
+        /* Grid contenedor */
         .card-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -98,48 +38,111 @@
             padding: 0 20px;
         }
 
-        
-
-        /* Estilos para las secciones */
-        .section {
+        /* ---- Flip Card wrapper ---- */
+        .card-flip-wrapper {
+            perspective: 1200px;
             width: 100%;
-            min-height: 20vh;
-            padding: 40px 0;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f1419 50%, #1a1a2e 75%, #16213e 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .card-flip-inner {
+            width: 100%;
+            height: 100%;
             position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 14px;
+        }
+
+        .card-flip-wrapper:hover .card-flip-inner,
+        .card-flip-wrapper.flipped .card-flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Caras compartidas */
+        .card-flip-front,
+        .card-flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 14px;
             overflow: hidden;
         }
 
-        .section h2 {
-          color: white;
-          font-size: 1.8rem;
-          font-weight: bold;
-          margin-bottom: 15px;
-          text-transform: uppercase;
-          letter-spacing: 1px;
+        /* FRENTE — imagen */
+        .card-flip-front {
+            border: 1px solid #333;
         }
 
-
-        /* Sección Aereo Profesional */
-        .aereo-section {
+        .card-flip-front img {
             width: 100%;
-            min-height: 10vh;
-            padding: 40px 0;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f1419 50%, #1a1a2e 75%, #16213e 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
         }
 
+        .card-flip-wrapper:hover .card-flip-front img {
+            transform: scale(1.06);
+        }
+
+        .card-flip-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent 0%, rgba(0, 8, 20, 0.88) 100%);
+            padding: 32px 18px 18px;
+        }
+
+        .card-flip-overlay h3 {
+            color: #ffc300;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            line-height: 1.3;
+        }
+
+        .card-flip-hint {
+            color: rgba(255, 255, 255, 0.52);
+            font-size: 0.72rem;
+            letter-spacing: 0.4px;
+        }
+
+        /* REVERSO — descripción */
+        .card-flip-back {
+            background: linear-gradient(135deg, #001d3d 0%, #003566 100%);
+            border: 1px solid rgba(255, 195, 0, 0.4);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 28px;
+        }
+
+        .card-flip-back h3 {
+            color: #ffc300;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .card-flip-back p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            text-align: justify;
+        }
+
+        /* ---- Card Aéreo Profesional ---- */
         .aereo-card {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f1419 50%, #1a1a2e 75%, #16213e 100%);
-            border-radius: 12px;
+            background: transparent;
+            border-radius: 14px;
             padding: 30px;
-            transition: all 0.3s ease;
             cursor: pointer;
             border: 1px solid #333;
             overflow: hidden;
@@ -147,23 +150,24 @@
             display: flex;
             align-items: flex-start;
             gap: 30px;
-            width: 70%;
-            max-width: 1200px;
+            max-width: 900px;
+            width: 95%;
             margin: 0 auto;
+            transition: all 0.3s ease;
         }
 
         .aereo-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            border-color: #FFD700;
+            border-color: #FFD60A;
         }
 
         .aereo-image {
-            width: 50%;
-            max-width: 700px;
+            width: 45%;
+            max-width: 480px;
             height: 200px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 10px;
             flex-shrink: 0;
         }
 
@@ -175,134 +179,70 @@
         }
 
         .aereo-title {
-            color: #FFD700;
-            font-size: 1.5rem;
+            color: #FFD60A;
+            font-size: 1.4rem;
             font-weight: bold;
             margin-bottom: 15px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
-        .aereo-card-content p {
+
+        .aereo-description {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .aereo-card:hover .aereo-description {
+            max-height: 300px;
+        }
+
+        .aereo-description p {
             color: #ccc;
             font-size: 0.95rem;
             line-height: 1.6;
-            margin: 0;
             opacity: 0;
             transition: opacity 0.3s ease 0.1s;
             text-align: justify;
         }
 
-
-        .aereo-description {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
-            padding: 0;
-        }
-
-        .aereo-card:hover .aereo-description {
-            max-height: 300px;
-            padding: 10px 0 0 0;
-        }
-
         .aereo-card:hover .aereo-description p {
-          
-            color: #ffff;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin: 1;
-            opacity: ;
-            transition:0.3s ease 0.1s;
-            text-align: justify;
+            color: #ffffff;
+            opacity: 1;
         }
 
         .aereo-card::after {
             content: "▼";
             position: absolute;
-            right: 30px;
-            top: 30px;
+            right: 20px;
+            top: 20px;
             color: #666;
-            font-size: 1rem;
+            font-size: 0.9rem;
             transition: transform 0.3s ease, color 0.3s ease;
         }
 
         .aereo-card:hover::after {
             transform: rotate(180deg);
-            color: #FFD700;
+            color: #FFD60A;
         }
 
-        /* Responsive Tablets */
+        /* ---- Responsive Tablets ---- */
         @media (max-width: 1024px) {
-            .section {
-                min-height: auto;
-                padding: 40px 0;
-            }
-
-            .aereo-section {
-                min-height: auto;
-                padding: 40px 0;
-            }
-
             .card-container {
                 grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
                 gap: 20px;
                 padding: 0 15px;
             }
-
-            .aereo-card {
-                padding: 25px;
-                gap: 25px;
-            }
-
-            .aereo-image {
-                height: 200px;
-            }
-
-            .section-title {
-                font-size: 2.2rem;
-                margin-bottom: 30px;
-            }
-
-            .aereo-title {
-                font-size: 1.6rem;
-            }
         }
 
-        /* Responsive Mobile */
+        /* ---- Responsive Mobile ---- */
         @media (max-width: 768px) {
-            .section {
-                padding: 30px 0;
-            }
-
-            .aereo-section {
-                padding: 30px 0;
+            .card-flip-wrapper {
+                height: 260px;
             }
 
             .card-container {
                 grid-template-columns: 1fr;
-                gap: 20px;
-                padding: 0 15px;
-            }
-
-            .card {
-                max-width: 100%;
-            }
-
-            .card-header {
-                flex-direction: column;
-                text-align: center;
-                gap: 10px;
-            }
-
-            .card-header img {
-                width: 100%;
-                max-width: 300px;
-                height: 150px;
-            }
-
-            .section-title {
-                font-size: 2rem;
-                margin-bottom: 25px;
                 padding: 0 15px;
             }
 
@@ -316,124 +256,113 @@
 
             .aereo-image {
                 width: 100%;
-                height: 180px;
                 max-width: 100%;
-            }
-
-            .aereo-title {
-                font-size: 1.4rem;
-            }
-
-            .aereo-description p {
-                text-align: left;
-                font-size: 0.9rem;
-            }
-        }
-
-        /* Responsive Small Mobile */
-        @media (max-width: 480px) {
-            .section {
-                padding: 20px 0;
-            }
-
-            .aereo-section {
-                padding: 20px 0;
-            }
-
-            .card-container {
-                padding: 0 10px;
-            }
-
-            .card {
-                padding: 15px;
-            }
-
-            .card-header img {
-                height: 120px;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-                padding: 0 10px;
-            }
-
-            .aereo-card {
-                padding: 15px;
-                margin: 0 10px;
-            }
-
-            .aereo-image {
-                height: 150px;
+                height: 180px;
             }
 
             .aereo-title {
                 font-size: 1.2rem;
             }
 
-            .card-content p,
             .aereo-description p {
-                font-size: 0.85rem;
+                text-align: left;
             }
-        .section h2{
-              font-size: 2.8rem;
-    font-weight: 700;
-    color: #162e44 !important;
-    margin-bottom: 25px;
-    line-height: 1.2;
-    opacity: 0;
-    transform: translateY(-30px);
-    animation: fadeInUp 0.8s ease-out 0.6s forwards;
-    position: relative;
         }
 
+        /* ---- Responsive Small Mobile ---- */
+        @media (max-width: 480px) {
+            .card-flip-wrapper {
+                height: 240px;
+            }
+
+            .card-flip-overlay h3 {
+                font-size: 0.88rem;
+            }
+
+            .card-flip-back h3 {
+                font-size: 0.92rem;
+            }
+
+            .card-flip-back p {
+                font-size: 0.85rem;
+            }
+
+            .aereo-image {
+                height: 160px;
+            }
+
+            .aereo-title {
+                font-size: 1.1rem;
+            }
         }
     </style>
 
     <section id="servicios" class="section">
         <h2 class="title-servicios" id="title-servicios">Nuestros Servicios</h2>
         <br>
+
         <div class="card-container">
-            <div class="card">
-                <div class="card-header">
-                    <img src="img/sobre_nosotros.webp" alt="Servicio 1"> 
-                </div>
-                <div class="card-content">
-                    <h3 style="color: #ffcc00">"¿App o página? ¡Tú eliges dónde comprar, nosotros lo traemos!"</h3>
-                    <p>No importa si compras desde una app móvil, una tienda online o tu navegador favorito. Con nuestra plataforma, tú decides cómo y dónde comprar, y nosotros nos encargamos del resto.</p>
-                </div>
-            </div>
-            
-            <div class="card">
-                <div class="card-header">
-                    <img src="img/usa2.png" alt="USA">
-                </div>
-                <div class="card-content">
-                    <h3 style="color: #ffcc00">📦 ¿Compraste online? ¡Nosotros lo recibimos por ti en USA!</h3>
-                    <p>Compra en cualquier tienda del mundo y envíalo a nuestra dirección en Miami. Te ofrecemos seguimiento en tiempo real, control de paquetes y recepción segura.</p>
+
+            <!-- Card 1: Compra online -->
+            <div class="card-flip-wrapper" onclick="this.classList.toggle('flipped')">
+                <div class="card-flip-inner">
+                    <div class="card-flip-front">
+                        <img src="img/sobre_nosotros.webp" alt="Compra desde donde quieras">
+                        <div class="card-flip-overlay">
+                            <h3>🛒 Compra desde donde quieras</h3>
+                            <div class="card-flip-hint">↻ Toca para conocer más</div>
+                        </div>
+                    </div>
+                    <div class="card-flip-back">
+                        <h3>"¿App o página? ¡Tú eliges dónde comprar, nosotros lo traemos!"</h3>
+                        <p>No importa si compras desde una app móvil, una tienda online o tu navegador favorito. Con nuestra plataforma, tú decides cómo y dónde comprar, y nosotros nos encargamos del resto.</p>
+                    </div>
                 </div>
             </div>
-            
-            <div class="card">
-                <div class="card-header">
-                    <img src="img/peru01.jpg" alt="Perú">
-                </div>
-                <div class="card-content">
-                    <h3 style="color: #ffcc00">🚚 Recibe tus compras en cualquier parte del Perú</h3>
-                    <p>Despachamos tus productos con total seguridad y rapidez, desde Lima hasta cualquier punto del país. Cobertura nacional, entrega confiable.</p>
+
+            <!-- Card 2: Recibimos en USA -->
+            <div class="card-flip-wrapper" onclick="this.classList.toggle('flipped')">
+                <div class="card-flip-inner">
+                    <div class="card-flip-front">
+                        <img src="img/usa2.png" alt="Recibimos en USA">
+                        <div class="card-flip-overlay">
+                            <h3>📦 Te recibimos en Miami, USA</h3>
+                            <div class="card-flip-hint">↻ Toca para conocer más</div>
+                        </div>
+                    </div>
+                    <div class="card-flip-back">
+                        <h3>📦 ¿Compraste online? ¡Nosotros lo recibimos por ti en USA!</h3>
+                        <p>Compra en cualquier tienda del mundo y envíalo a nuestra dirección en Miami. Te ofrecemos seguimiento en tiempo real, control de paquetes y recepción segura.</p>
+                    </div>
                 </div>
             </div>
+
+            <!-- Card 3: Entregamos en Perú -->
+            <div class="card-flip-wrapper" onclick="this.classList.toggle('flipped')">
+                <div class="card-flip-inner">
+                    <div class="card-flip-front">
+                        <img src="img/peru01.jpg" alt="Entregamos en Perú">
+                        <div class="card-flip-overlay">
+                            <h3>🚚 Entregamos en todo el Perú</h3>
+                            <div class="card-flip-hint">↻ Toca para conocer más</div>
+                        </div>
+                    </div>
+                    <div class="card-flip-back">
+                        <h3>🚚 Recibe tus compras en cualquier parte del Perú</h3>
+                        <p>Despachamos tus productos con total seguridad y rapidez, desde Lima hasta cualquier punto del país. Cobertura nacional, entrega confiable.</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
-<br>
-<br>
+        <br><br>
 
         <div class="aereo-card">
             <img src="img/servicios.webp" alt="Aereo Profesional" class="aereo-image">
-            
             <div class="aereo-content">
                 <h3 class="aereo-title">SERVICIO AÉREO PROFESIONAL</h3>
-                
                 <div class="aereo-description">
-                    <p>IFAST SHIPPING tiene una disposición una amplia red de agentes en distintas partes del mundo, así como Estados Unidos con restricciones para poder evaluar sus mercancías cuenten con un espacio de reserva y llegar a su punto de destino más rápido y en menor tiempo con servicio inconvenientemente para el bien de usted y su negocio.</p>
+                    <p>IFAST SHIPPING tiene a disposición una amplia red de agentes en distintas partes del mundo, así como en Estados Unidos, con capacidad para evaluar que sus mercancías cuenten con un espacio de reserva y lleguen a su punto de destino más rápido y en menor tiempo. Un servicio conveniente para el bien de usted y su negocio.</p>
                 </div>
             </div>
         </div>

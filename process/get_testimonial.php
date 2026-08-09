@@ -4,10 +4,10 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET');
 header('Access-Control-Allow-Headers: Content-Type');
 
-require_once 'conexion.php';
+require_once '../config/database.php';
 
 try {
-    $sql = "SELECT first_name, last_name, comment, rating, created_at FROM testimonios WHERE is_approved = 1 ORDER BY created_at DESC";
+    $sql = "SELECT first_name, last_name, comment, rating, created_at FROM comments WHERE is_approved = 1 ORDER BY created_at DESC";
     $result = $conn->query($sql);
 
     $html = '';

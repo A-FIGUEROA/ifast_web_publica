@@ -1,7 +1,7 @@
 <!-- CALCULO DE ENVÍO -->
 
 <section class="tarifas-section" id="tarifas-section">
-  <h2 class="section-title" style="color: #ffcc00;">Tarifa</h2>
+  <h2 class="section-title" style="color: #ffc300;">Tarifa</h2>
   <br>
   <p><strong>Para ambas opciones tenemos el mismo costo en cuanto al servicio de importación, nuestro costo es de:</strong></p>
 
