@@ -123,6 +123,39 @@
     max-width: 1200px;
     margin: auto;
   }
+
+  /* ================= LIBRO DE RECLAMACIONES ================= */
+  .footer-libro-reclamaciones {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .libro-reclamaciones-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--light-color);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: var(--transition);
+  }
+
+  .libro-reclamaciones-badge:hover {
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+  }
+
+  .libro-reclamaciones-badge img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
 </style>
 
 <footer class="footer-section">
@@ -148,6 +181,7 @@
         <li><a href="#modalidades">Modalidades</a></li>
         <li><a href="#tarifas">Tarifas</a></li>
         <li><a href="#faq">F.A.Q</a></li>
+        <li><a href="/terminos-condiciones.php">Términos y Condiciones</a></li>
       </ul>
     </div>
 
@@ -164,6 +198,12 @@
         <li><i class="fas fa-map-marker-alt"></i> Av. Garcilaso De La Vega N° 258 Urb. La Colonial (CALLAO)</li>
       </ul>
     </div>
+  </div>
+
+  <div class="footer-libro-reclamaciones">
+    <a href="<?= APP_BASE ?>/libro-reclamaciones.php" class="libro-reclamaciones-badge" title="Libro de Reclamaciones Digital">
+      <img src="<?= APP_BASE ?>/img/LOGOS/logo_libro_reclam.webp" alt="Libro de Reclamaciones Digital" />
+    </a>
   </div>
 
   <div class="footer-bottom">
